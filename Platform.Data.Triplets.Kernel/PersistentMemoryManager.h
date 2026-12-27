@@ -10,17 +10,17 @@
 extern "C" {
 #endif
 
-    void InitPersistentMemoryManager();
+    void InitPersistentMemoryManager(void);
     
     signed_integer OpenStorageFile(char* filename);
-    signed_integer CloseStorageFile();
-    signed_integer EnlargeStorageFile();
-    signed_integer ShrinkStorageFile();
-    signed_integer SetStorageFileMemoryMapping();
-    signed_integer ResetStorageFileMemoryMapping();
+    signed_integer CloseStorageFile(void);
+    signed_integer EnlargeStorageFile(void);
+    signed_integer ShrinkStorageFile(void);
+    signed_integer SetStorageFileMemoryMapping(void);
+    signed_integer ResetStorageFileMemoryMapping(void);
     
     PREFIX_DLL signed_integer OpenLinks(char* filename);
-    PREFIX_DLL signed_integer CloseLinks();
+    PREFIX_DLL signed_integer CloseLinks(void);
     
     PREFIX_DLL link_index GetMappedLink(signed_integer mappedIndex);
     PREFIX_DLL void SetMappedLink(signed_integer mappedIndex, link_index linkIndex);
@@ -28,10 +28,10 @@ extern "C" {
     PREFIX_DLL void WalkThroughAllLinks(visitor visitor);
     PREFIX_DLL signed_integer WalkThroughLinks(stoppable_visitor stoppableVisitor);
 
-    PREFIX_DLL unsigned_integer GetLinksCount();
+    PREFIX_DLL unsigned_integer GetLinksCount(void);
 
     // Exported only for Tests, Unsafe to use directly (use Create/Update/Delete instead)
-    PREFIX_DLL link_index AllocateLink();
+    PREFIX_DLL link_index AllocateLink(void);
     PREFIX_DLL void FreeLink(link_index link);
 
     Link* GetLink(link_index linkIndex);
