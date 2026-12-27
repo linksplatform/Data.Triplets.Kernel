@@ -1,0 +1,47 @@
+clang -O1 -std=c99 -fPIC -Wall -Wextra -Werror -DDEBUG -fsanitize=undefined -fno-sanitize-recover=all -DLINKS_DLL_EXPORT -D_XOPEN_SOURCE=700 -c -o Timestamp.o Timestamp.c
+clang -O1 -std=c99 -fPIC -Wall -Wextra -Werror -DDEBUG -fsanitize=undefined -fno-sanitize-recover=all -DLINKS_DLL_EXPORT -D_XOPEN_SOURCE=700 -c -o Link.o Link.c
+clang -O1 -std=c99 -fPIC -Wall -Wextra -Werror -DDEBUG -fsanitize=undefined -fno-sanitize-recover=all -DLINKS_DLL_EXPORT -D_XOPEN_SOURCE=700 -c -o PersistentMemoryManager.o PersistentMemoryManager.c
+clang -shared -o Platform.Data.Triplets.Kernel Link.o PersistentMemoryManager.o  Timestamp.o
+clang -O1 -std=c99 -fPIC -Wall -Wextra -Werror -DDEBUG -fsanitize=undefined -fno-sanitize-recover=all -o test test.c Platform.Data.Triplets.Kernel
+storageFileMinSizeInBytes = 536879104
+Opening file...
+storageFileMinSizeInBytes = 536879104
+Opening file...
+storageFileSizeInBytes = 0
+File db.links opened.
+
+Setting memory mapping of storage file..
+DataSeal            = 0
+LinkIndexSize       = 0
+MappingLinksMaxSize = 0
+LinksMaxSize        = 0
+LinksSize           = 0
+Storage file created.
+Memory mapping of storage file is set.
+Links database size: 1 links, 128 bytes for links. Service block size (bytes): 8192.
+Resetting memory mapping of storage file...
+Links database size: 5 links, 640 bytes for links. Service block size (bytes): 8192.
+Storage file sealed.
+Memory mapping of storage file is reset.
+Closing storage file...
+Storage file closed.
+storageFileMinSizeInBytes = 536879104
+Opening file...
+storageFileSizeInBytes = 8832
+File db.links opened.
+
+Setting memory mapping of storage file..
+DataSeal            = 580983627879285120
+LinkIndexSize       = 8
+MappingLinksMaxSize = 1019
+LinksMaxSize        = 4194304
+LinksSize           = 5
+Storage file opened.
+Memory mapping of storage file is set.
+Links database size: 5 links, 640 bytes for links. Service block size (bytes): 8192.
+Resetting memory mapping of storage file...
+Links database size: 1 links, 128 bytes for links. Service block size (bytes): 8192.
+Memory mapping of storage file is reset.
+Closing storage file...
+Storage file closed.
+Test ok.

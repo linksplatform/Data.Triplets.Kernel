@@ -1,0 +1,27 @@
++ gcc -static experiments/argv.c -o /tmp/args-gcc
++ /tmp/usr/bin/qemu-x86_64-static -cpu max /tmp/ftlc ftlc -j 1 -march=x86-64 experiments/argv.c -o /tmp/args-ftlc
++ for exe in /tmp/args-*
++ /tmp/args-ftlc first second
+0 /tmp/args-ftlc
+1 first
+2 second
++ /tmp/usr/bin/qemu-x86_64-static -cpu max /tmp/args-ftlc first second
+0 first
+1 second
++ for exe in /tmp/args-*
++ /tmp/args-gcc first second
+0 /tmp/args-gcc
+1 first
+2 second
++ /tmp/usr/bin/qemu-x86_64-static -cpu max /tmp/args-gcc first second
+qemu-x86_64-static: /tmp/args-gcc: Invalid ELF image for this architecture
++ /tmp/ftlc35/ftlc-a64-linux -j 1 experiments/argv.c -o /tmp/args-arm
++ /tmp/args-arm first second
+0 /tmp/args-arm
+1 first
+2 second
++ /tmp/ftlc35/ftlc-a64-linux -j 1 -shared Platform.Data.Triplets.Kernel/Timestamp.c -o /tmp/timestamp.so
+ftlc: error: '-shared': FTLC does not support shared libraries (it writes static executables)
++ gcc -shared -fPIC Platform.Data.Triplets.Kernel/Timestamp.c -o /tmp/timestamp.so
++ file /tmp/timestamp.so
+/tmp/timestamp.so: ELF 64-bit LSB shared object, ARM aarch64, version 1 (SYSV), dynamically linked, BuildID[sha1]=618e269f186a09c03c26e9dea74ab98952bf3434, not stripped

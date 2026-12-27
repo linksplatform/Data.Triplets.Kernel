@@ -67,7 +67,7 @@ typedef unsigned_integer link_index; // Short for links' array index, unsigned i
 
 
 #ifdef DEBUG
-    #define ERROR_MESSAGE_WITH_CODE(message, errorCode)  fprintf(stderr, "%s Error code: %" PRId64 ".\n\n", message, errorCode);
+    #define ERROR_MESSAGE_WITH_CODE(message, errorCode)  fprintf(stderr, "%s Error code: %" PRId64 ".\n\n", message, (int64_t)(errorCode));
 #else
     #define ERROR_MESSAGE_WITH_CODE(message, errorCode)
 #endif

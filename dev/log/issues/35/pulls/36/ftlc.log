@@ -1,0 +1,17 @@
++ for source in "${sources[@]}"
++ /tmp/usr/bin/qemu-x86_64-static -cpu max /tmp/ftlc ftlc -j 1 -march=x86-64 -std=c99 -DLINKS_DLL_EXPORT -D_XOPEN_SOURCE=700 -O3 -c Timestamp.c -o /tmp/tmp.pYWh9OTMAr/Timestamp.o
++ for source in "${sources[@]}"
++ /tmp/usr/bin/qemu-x86_64-static -cpu max /tmp/ftlc ftlc -j 1 -march=x86-64 -std=c99 -DLINKS_DLL_EXPORT -D_XOPEN_SOURCE=700 -O3 -c Link.c -o /tmp/tmp.pYWh9OTMAr/Link.o
++ for source in "${sources[@]}"
++ /tmp/usr/bin/qemu-x86_64-static -cpu max /tmp/ftlc ftlc -j 1 -march=x86-64 -std=c99 -DLINKS_DLL_EXPORT -D_XOPEN_SOURCE=700 -O3 -c PersistentMemoryManager.c -o /tmp/tmp.pYWh9OTMAr/PersistentMemoryManager.o
++ for source in "${sources[@]}"
++ /tmp/usr/bin/qemu-x86_64-static -cpu max /tmp/ftlc ftlc -j 1 -march=x86-64 -std=c99 -DLINKS_DLL_EXPORT -D_XOPEN_SOURCE=700 -O3 -c test.c -o /tmp/tmp.pYWh9OTMAr/test.o
++ for opt in -O0 -O3
++ /tmp/usr/bin/qemu-x86_64-static -cpu max /tmp/ftlc ftlc -j 1 -march=x86-64 -std=c99 -DLINKS_DLL_EXPORT -D_XOPEN_SOURCE=700 -O0 Timestamp.c Link.c PersistentMemoryManager.c test.c -o /tmp/tmp.pYWh9OTMAr/test
++ bash ../experiments/check.sh /tmp/tmp.pYWh9OTMAr/test
+Test ok.
++ for opt in -O0 -O3
++ /tmp/usr/bin/qemu-x86_64-static -cpu max /tmp/ftlc ftlc -j 1 -march=x86-64 -std=c99 -DLINKS_DLL_EXPORT -D_XOPEN_SOURCE=700 -O3 Timestamp.c Link.c PersistentMemoryManager.c test.c -o /tmp/tmp.pYWh9OTMAr/test
++ bash ../experiments/check.sh /tmp/tmp.pYWh9OTMAr/test
+Test ok.
++ rm -r /tmp/tmp.pYWh9OTMAr

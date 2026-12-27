@@ -5,6 +5,6 @@
 
 #include "Common.h"
 
-signed_integer GetTimestamp();
+signed_integer GetTimestamp(void);
 
 #endif

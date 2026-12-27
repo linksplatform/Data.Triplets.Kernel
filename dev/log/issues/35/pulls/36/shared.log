@@ -1,0 +1,8 @@
++ printf 'int answer(void) { return 42; }\n'
++ /tmp/ftlc35/ftlc-a64-linux -fPIC -c /tmp/answer.c -o /tmp/answer.o
+ftlc: warning: -fPIC has no effect: FTLC's executables load at a fixed address
++ /tmp/ftlc35/ftlc-a64-linux -shared /tmp/answer.o -o /tmp/libanswer.so
+ftlc: error: '-shared': FTLC does not support shared libraries (it writes static executables)
++ gcc -fPIC -shared /tmp/answer.c -o /tmp/libanswer.so
++ file /tmp/libanswer.so
+/tmp/libanswer.so: ELF 64-bit LSB shared object, ARM aarch64, version 1 (SYSV), dynamically linked, BuildID[sha1]=e2aa3a70dcea6c64211dfaffc74f758e27d385ce, not stripped

@@ -8,13 +8,13 @@
 #endif
 #if defined(UNIX)
 #include <time.h>
-#define DELTA_EPOCH_IN_MICROSECS  11644473600000000ULL
+#define DELTA_EPOCH_IN_SECONDS 11644473600LL
 #endif
 
 signed_integer LastTimestamp = 0;
 
 // Получить число 100-наносекундных интервалов от 1 января 1601 года.
-signed_integer GetTimestamp()
+signed_integer GetTimestamp(void)
 {
     signed_integer timestamp;
 
@@ -27,10 +27,7 @@ signed_integer GetTimestamp()
 #elif defined(UNIX)
     // see 3.5 in http://citforum.ru/programming/c_unix/gl_3.shtml
     time_t osTime = time((time_t *)NULL);
-    timestamp = osTime;
-    // see http://suacommunity.com/dictionary/gettimeofday-entry.php
-    timestamp += DELTA_EPOCH_IN_MICROSECS;
-    timestamp *= 10;
+    timestamp = ((signed_integer)osTime + DELTA_EPOCH_IN_SECONDS) * 10000000LL;
 #endif
 
     if (timestamp <= LastTimestamp)

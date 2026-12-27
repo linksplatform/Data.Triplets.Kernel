@@ -1,0 +1,234 @@
+clang -O3 --std=c99 -fPIC -W -Wall -Wextra -pedantic -DLINKS_DLL_EXPORT -D_XOPEN_SOURCE=700 -c -o Timestamp.o Timestamp.c
+In file included from Timestamp.c:4:
+./Timestamp.h:8:28: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+    8 | signed_integer GetTimestamp();
+      |                            ^
+      |                             void
+Timestamp.c:17:28: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+   17 | signed_integer GetTimestamp()
+      |                            ^
+      |                             void
+2 warnings generated.
+clang -O3 --std=c99 -fPIC -W -Wall -Wextra -pedantic -DLINKS_DLL_EXPORT -D_XOPEN_SOURCE=700 -c -o Link.o Link.c
+In file included from Link.c:5:
+./Timestamp.h:8:28: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+    8 | signed_integer GetTimestamp();
+      |                            ^
+      |                             void
+In file included from Link.c:7:
+./PersistentMemoryManager.h:13:37: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+   13 |     void InitPersistentMemoryManager();
+      |                                     ^
+      |                                      void
+./PersistentMemoryManager.h:16:36: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+   16 |     signed_integer CloseStorageFile();
+      |                                    ^
+      |                                     void
+./PersistentMemoryManager.h:17:38: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+   17 |     signed_integer EnlargeStorageFile();
+      |                                      ^
+      |                                       void
+./PersistentMemoryManager.h:18:37: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+   18 |     signed_integer ShrinkStorageFile();
+      |                                     ^
+      |                                      void
+./PersistentMemoryManager.h:19:47: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+   19 |     signed_integer SetStorageFileMemoryMapping();
+      |                                               ^
+      |                                                void
+./PersistentMemoryManager.h:20:49: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+   20 |     signed_integer ResetStorageFileMemoryMapping();
+      |                                                 ^
+      |                                                  void
+./PersistentMemoryManager.h:23:41: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+   23 |     PREFIX_DLL signed_integer CloseLinks();
+      |                                         ^
+      |                                          void
+./PersistentMemoryManager.h:31:46: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+   31 |     PREFIX_DLL unsigned_integer GetLinksCount();
+      |                                              ^
+      |                                               void
+./PersistentMemoryManager.h:34:39: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+   34 |     PREFIX_DLL link_index AllocateLink();
+      |                                       ^
+      |                                        void
+10 warnings generated.
+clang -O3 --std=c99 -fPIC -W -Wall -Wextra -pedantic -DLINKS_DLL_EXPORT -D_XOPEN_SOURCE=700 -c -o PersistentMemoryManager.o PersistentMemoryManager.c
+In file included from PersistentMemoryManager.c:25:
+./PersistentMemoryManager.h:13:37: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+   13 |     void InitPersistentMemoryManager();
+      |                                     ^
+      |                                      void
+./PersistentMemoryManager.h:16:36: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+   16 |     signed_integer CloseStorageFile();
+      |                                    ^
+      |                                     void
+./PersistentMemoryManager.h:17:38: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+   17 |     signed_integer EnlargeStorageFile();
+      |                                      ^
+      |                                       void
+./PersistentMemoryManager.h:18:37: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+   18 |     signed_integer ShrinkStorageFile();
+      |                                     ^
+      |                                      void
+./PersistentMemoryManager.h:19:47: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+   19 |     signed_integer SetStorageFileMemoryMapping();
+      |                                               ^
+      |                                                void
+./PersistentMemoryManager.h:20:49: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+   20 |     signed_integer ResetStorageFileMemoryMapping();
+      |                                                 ^
+      |                                                  void
+./PersistentMemoryManager.h:23:41: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+   23 |     PREFIX_DLL signed_integer CloseLinks();
+      |                                         ^
+      |                                          void
+./PersistentMemoryManager.h:31:46: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+   31 |     PREFIX_DLL unsigned_integer GetLinksCount();
+      |                                              ^
+      |                                               void
+./PersistentMemoryManager.h:34:39: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+   34 |     PREFIX_DLL link_index AllocateLink();
+      |                                       ^
+      |                                        void
+PersistentMemoryManager.c:56:28: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+   56 | void PrintLinksDatabaseSize()
+      |                            ^
+      |                             void
+PersistentMemoryManager.c:76:21: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+   76 | bool IsNullLinkEmpty()
+      |                     ^
+      |                      void
+PersistentMemoryManager.c:91:31: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+   91 | unsigned_integer GetLinksCount()
+      |                               ^
+      |                                void
+PersistentMemoryManager.c:96:42: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+   96 | unsigned_integer GetCurrentSystemPageSize()
+      |                                          ^
+      |                                           void
+PersistentMemoryManager.c:131:22: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+  131 | void ResetStorageFile()
+      |                      ^
+      |                       void
+PersistentMemoryManager.c:141:25: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+  141 | bool IsStorageFileOpened()
+      |                         ^
+      |                          void
+PersistentMemoryManager.c:150:39: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+  150 | signed_integer EnsureStorageFileOpened()
+      |                                       ^
+      |                                        void
+PersistentMemoryManager.c:160:39: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+  160 | signed_integer EnsureStorageFileClosed()
+      |                                       ^
+      |                                        void
+PersistentMemoryManager.c:170:39: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+  170 | signed_integer ResetStorageFileMapping()
+      |                                       ^
+      |                                        void
+PersistentMemoryManager.c:181:25: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+  181 | bool IsStorageFileMapped()
+      |                         ^
+      |                          void
+PersistentMemoryManager.c:190:39: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+  190 | signed_integer EnsureStorageFileMapped()
+      |                                       ^
+      |                                        void
+PersistentMemoryManager.c:200:41: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+  200 | signed_integer EnsureStorageFileUnmapped()
+      |                                         ^
+      |                                          void
+PersistentMemoryManager.c:210:33: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+  210 | void InitPersistentMemoryManager()
+      |                                 ^
+      |                                  void
+PersistentMemoryManager.c:282:33: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+  282 | signed_integer ResizeStorageFile()
+      |                                 ^
+      |                                  void
+PersistentMemoryManager.c:324:43: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+  324 | signed_integer SetStorageFileMemoryMapping()
+      |                                           ^
+      |                                            void
+PersistentMemoryManager.c:478:34: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+  478 | signed_integer EnlargeStorageFile()
+      |                                  ^
+      |                                   void
+PersistentMemoryManager.c:505:33: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+  505 | signed_integer ShrinkStorageFile()
+      |                                 ^
+      |                                  void
+PersistentMemoryManager.c:532:45: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+  532 | signed_integer ResetStorageFileMemoryMapping()
+      |                                             ^
+      |                                              void
+PersistentMemoryManager.c:572:32: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+  572 | signed_integer CloseStorageFile()
+      |                                ^
+      |                                 void
+PersistentMemoryManager.c:620:26: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+  620 | signed_integer CloseLinks()
+      |                          ^
+      |                           void
+PersistentMemoryManager.c:628:35: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+  628 | link_index AllocateFromUnusedLinks()
+      |                                   ^
+      |                                    void
+PersistentMemoryManager.c:635:33: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+  635 | link_index AllocateFromFreeLinks()
+      |                                 ^
+      |                                  void
+PersistentMemoryManager.c:643:24: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+  643 | link_index AllocateLink()
+      |                        ^
+      |                         void
+32 warnings generated.
+clang -shared -o Platform.Data.Triplets.Kernel Link.o PersistentMemoryManager.o  Timestamp.o
+clang -O3 --std=c99 -fPIC -W -Wall -Wextra -pedantic -o test test.c Platform.Data.Triplets.Kernel
+In file included from test.c:2:
+./PersistentMemoryManager.h:13:37: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+   13 |     void InitPersistentMemoryManager();
+      |                                     ^
+      |                                      void
+./PersistentMemoryManager.h:16:36: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+   16 |     signed_integer CloseStorageFile();
+      |                                    ^
+      |                                     void
+./PersistentMemoryManager.h:17:38: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+   17 |     signed_integer EnlargeStorageFile();
+      |                                      ^
+      |                                       void
+./PersistentMemoryManager.h:18:37: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+   18 |     signed_integer ShrinkStorageFile();
+      |                                     ^
+      |                                      void
+./PersistentMemoryManager.h:19:47: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+   19 |     signed_integer SetStorageFileMemoryMapping();
+      |                                               ^
+      |                                                void
+./PersistentMemoryManager.h:20:49: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+   20 |     signed_integer ResetStorageFileMemoryMapping();
+      |                                                 ^
+      |                                                  void
+./PersistentMemoryManager.h:23:41: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+   23 |     PREFIX_DLL signed_integer CloseLinks();
+      |                                         ^
+      |                                          void
+./PersistentMemoryManager.h:31:46: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+   31 |     PREFIX_DLL unsigned_integer GetLinksCount();
+      |                                              ^
+      |                                               void
+./PersistentMemoryManager.h:34:39: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+   34 |     PREFIX_DLL link_index AllocateLink();
+      |                                       ^
+      |                                        void
+test.c:5:9: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+    5 | int main() {
+      |         ^
+      |          void
+10 warnings generated.
+Startup.
+Database opened.
+Test ok.
+Database closed.

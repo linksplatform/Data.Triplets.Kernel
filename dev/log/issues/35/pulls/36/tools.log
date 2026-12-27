@@ -1,0 +1,16 @@
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+clang version 21.0.0 (https://github.com/swiftlang/llvm-project.git fb5f84d903a3b4e7aea15cd5666598a46f56c833)
+17864652475cad8da4daf2b5b71571fd75eecd27 2026-12-27 ftlc 0.4.28
+ftlc-x64-linux: OK
+aa745a5c199ed656c109e4dc41fb6d251168a2a8b29cbc4eab0aae382271665c  ftlc-x64-linux
+ftlc: this build needs a CPU with AVX2 and BMI2 (Intel Haswell, 2013, or newer); missing: MOVBE XSAVE XSAVEOPT AVX F16C RDRND FMA AVX2 BMI BMI2 LZCNT
+qemu-x86_64 version 7.2.22 (Debian 1:7.2+dfsg-7+deb12u18+b3)
+FTLC is a C and C++ compiler (0.4.28)
+aarch64-linux-gnu
+/tmp/args-gcc:                   ELF 64-bit LSB executable, ARM aarch64, version 1 (GNU/Linux), statically linked, BuildID[sha1]=cf9b95f5fb0ebff3e0a2c345a328cccdc1694e09, for GNU/Linux 3.7.0, not stripped
+/tmp/args-ftlc:                  ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, no section header
+/tmp/usr/bin/qemu-x86_64-static: ELF 64-bit LSB pie executable, x86-64, version 1 (GNU/Linux), static-pie linked, BuildID[sha1]=ed3a802368ea34d74581d1fc0f045b75731696c3, for GNU/Linux 3.2.0, stripped
+ftlc-a64-linux: OK
+fec8eab0f11e528699080b9fb5a4b015d2828ad5bbcffb417e34193aec99351f  ftlc-a64-linux
+ftlc 0.4.28 (a64-linux, experimental)
+experimental: FTLC on arm64 Linux is not yet tested like x86-64 Linux; see https://rysana.com/ftlc

@@ -1,0 +1,7 @@
+gcc -O3 --std=c99 -fPIC -W -Wall -Wextra -pedantic -DLINKS_DLL_EXPORT -D_XOPEN_SOURCE=700 -c -o Timestamp.o Timestamp.c
+gcc -O3 --std=c99 -fPIC -W -Wall -Wextra -pedantic -DLINKS_DLL_EXPORT -D_XOPEN_SOURCE=700 -c -o Link.o Link.c
+gcc -O3 --std=c99 -fPIC -W -Wall -Wextra -pedantic -DLINKS_DLL_EXPORT -D_XOPEN_SOURCE=700 -c -o PersistentMemoryManager.o PersistentMemoryManager.c
+gcc -shared -o Platform.Data.Triplets.Kernel Link.o PersistentMemoryManager.o  Timestamp.o
+gcc -O3 --std=c99 -fPIC -W -Wall -Wextra -pedantic -o test test.c Platform.Data.Triplets.Kernel
+Failed at line 23: seconds >= start && seconds <= time(NULL)
+status=1

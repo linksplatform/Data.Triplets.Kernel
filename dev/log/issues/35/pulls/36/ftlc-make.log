@@ -1,0 +1,12 @@
+make: Entering directory '/tmp/gh-issue-solver-1798398452679/Platform.Data.Triplets.Kernel'
+/tmp/usr/bin/qemu-x86_64-static -cpu max /tmp/ftlc ftlc -j 1 -march=x86-64 -O3 --std=c99 -fPIC -W -Wall -Wextra -pedantic -DLINKS_DLL_EXPORT -D_XOPEN_SOURCE=700 -c -o Timestamp.o Timestamp.c
+ftlc: warning: -fPIC has no effect: FTLC's executables load at a fixed address
+/tmp/usr/bin/qemu-x86_64-static -cpu max /tmp/ftlc ftlc -j 1 -march=x86-64 -O3 --std=c99 -fPIC -W -Wall -Wextra -pedantic -DLINKS_DLL_EXPORT -D_XOPEN_SOURCE=700 -c -o Link.o Link.c
+ftlc: warning: -fPIC has no effect: FTLC's executables load at a fixed address
+/tmp/usr/bin/qemu-x86_64-static -cpu max /tmp/ftlc ftlc -j 1 -march=x86-64 -O3 --std=c99 -fPIC -W -Wall -Wextra -pedantic -DLINKS_DLL_EXPORT -D_XOPEN_SOURCE=700 -c -o PersistentMemoryManager.o PersistentMemoryManager.c
+ftlc: warning: -fPIC has no effect: FTLC's executables load at a fixed address
+/tmp/usr/bin/qemu-x86_64-static -cpu max /tmp/ftlc ftlc -j 1 -march=x86-64 -shared -o Platform.Data.Triplets.Kernel Link.o PersistentMemoryManager.o  Timestamp.o
+ftlc: error: '-shared': FTLC does not support shared libraries (it writes static executables)
+make: *** [Makefile:10: Platform.Data.Triplets.Kernel] Error 2
+make: Leaving directory '/tmp/gh-issue-solver-1798398452679/Platform.Data.Triplets.Kernel'
+status=2

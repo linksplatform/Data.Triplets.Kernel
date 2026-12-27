@@ -53,7 +53,7 @@ Link*               pointerToLinks;                     // Указатель н
 
 Link*               pointerToUnusedMarker;              // Инициализируется в SetStorageFileMemoryMapping()
 
-void PrintLinksDatabaseSize()
+void PrintLinksDatabaseSize(void)
 {
 #ifdef DEBUG
     printf("Links database size: %" PRIu64 " links, %" PRIu64 " bytes for links. Service block size (bytes): %" PRIu64 ".\n",
@@ -73,7 +73,7 @@ bool ExistsLinkIndex(link_index linkIndex)
     return ExistsLink(GetLink(linkIndex));
 }
 
-bool IsNullLinkEmpty()
+bool IsNullLinkEmpty(void)
 {
     return !pointerToLinks->SourceIndex && !pointerToLinks->LinkerIndex && !pointerToLinks->TargetIndex;
 }
@@ -88,12 +88,12 @@ link_index GetLinkIndex(Link* link)
     return link - pointerToLinks;
 }
 
-unsigned_integer GetLinksCount()
+unsigned_integer GetLinksCount(void)
 {
     return *pointerToLinksSize - 1;
 }
 
-unsigned_integer GetCurrentSystemPageSize()
+unsigned_integer GetCurrentSystemPageSize(void)
 {
 #if defined(WINDOWS)
 
@@ -128,7 +128,7 @@ unsigned_integer GetCurrentSystemPageSize()
 #endif
 }
 
-void ResetStorageFile()
+void ResetStorageFile(void)
 {
 #if defined(WINDOWS)
     storageFileHandle = INVALID_HANDLE_VALUE;
@@ -138,7 +138,7 @@ void ResetStorageFile()
     storageFileSizeInBytes = 0;
 }
 
-bool IsStorageFileOpened()
+bool IsStorageFileOpened(void)
 {
 #if defined(WINDOWS)
     return storageFileHandle != INVALID_HANDLE_VALUE;
@@ -147,7 +147,7 @@ bool IsStorageFileOpened()
 #endif
 }
 
-signed_integer EnsureStorageFileOpened()
+signed_integer EnsureStorageFileOpened(void)
 {
     if (!IsStorageFileOpened())
     {
@@ -157,7 +157,7 @@ signed_integer EnsureStorageFileOpened()
     return SUCCESS_RESULT;
 }
 
-signed_integer EnsureStorageFileClosed()
+signed_integer EnsureStorageFileClosed(void)
 {
     if (IsStorageFileOpened())
     {
@@ -167,7 +167,7 @@ signed_integer EnsureStorageFileClosed()
     return SUCCESS_RESULT;
 }
 
-signed_integer ResetStorageFileMapping()
+signed_integer ResetStorageFileMapping(void)
 {
 #if defined(WINDOWS)
     storageFileMappingHandle = INVALID_HANDLE_VALUE;
@@ -178,7 +178,7 @@ signed_integer ResetStorageFileMapping()
     return (signed_integer)UINT64_MAX;
 }
 
-bool IsStorageFileMapped()
+bool IsStorageFileMapped(void)
 {
 #if defined(WINDOWS)
     return storageFileMappingHandle != INVALID_HANDLE_VALUE && pointerToMappedRegion != NULL;
@@ -187,7 +187,7 @@ bool IsStorageFileMapped()
 #endif
 }
 
-signed_integer EnsureStorageFileMapped()
+signed_integer EnsureStorageFileMapped(void)
 {
     if (!IsStorageFileMapped())
     {
@@ -197,7 +197,7 @@ signed_integer EnsureStorageFileMapped()
     return SUCCESS_RESULT;
 }
 
-signed_integer EnsureStorageFileUnmapped()
+signed_integer EnsureStorageFileUnmapped(void)
 {
     if (IsStorageFileMapped())
     {
@@ -207,7 +207,7 @@ signed_integer EnsureStorageFileUnmapped()
     return SUCCESS_RESULT;
 }
 
-void InitPersistentMemoryManager()
+void InitPersistentMemoryManager(void)
 {
     currentMemoryPageSizeInBytes = GetCurrentSystemPageSize();
     serviceBlockSizeInBytes = currentMemoryPageSizeInBytes * 2;
@@ -279,7 +279,7 @@ signed_integer OpenStorageFile(char* filename)
 }
 
 // Используется storageFileHandle и storageFileSizeInBytes для установки нового размера
-signed_integer ResizeStorageFile()
+signed_integer ResizeStorageFile(void)
 {
     if (succeeded(EnsureStorageFileOpened()))
     {
@@ -321,7 +321,7 @@ signed_integer ResizeStorageFile()
     return ERROR_RESULT;
 }
 
-signed_integer SetStorageFileMemoryMapping()
+signed_integer SetStorageFileMemoryMapping(void)
 {
     if (failed(EnsureStorageFileOpened()))
         return ERROR_RESULT;
@@ -475,7 +475,7 @@ signed_integer SetStorageFileMemoryMapping()
     return SUCCESS_RESULT;
 }
 
-signed_integer EnlargeStorageFile()
+signed_integer EnlargeStorageFile(void)
 {
     if (succeeded(EnsureStorageFileOpened()))
     {
@@ -502,7 +502,7 @@ signed_integer EnlargeStorageFile()
     return ERROR_RESULT;
 }
 
-signed_integer ShrinkStorageFile()
+signed_integer ShrinkStorageFile(void)
 {
     if (succeeded(EnsureStorageFileOpened()))
     {
@@ -529,7 +529,7 @@ signed_integer ShrinkStorageFile()
     return ERROR_RESULT;
 }
 
-signed_integer ResetStorageFileMemoryMapping()
+signed_integer ResetStorageFileMemoryMapping(void)
 {
     if (succeeded(EnsureStorageFileOpened()))
     {
@@ -569,7 +569,7 @@ signed_integer ResetStorageFileMemoryMapping()
     return ERROR_RESULT;
 }
 
-signed_integer CloseStorageFile()
+signed_integer CloseStorageFile(void)
 {
     if (succeeded(EnsureStorageFileOpened()))
     {
@@ -617,7 +617,7 @@ signed_integer OpenLinks(char* filename)
     return SetStorageFileMemoryMapping();
 }
 
-signed_integer CloseLinks()
+signed_integer CloseLinks(void)
 {
     signed_integer result = ResetStorageFileMemoryMapping();
     if (!succeeded(result))
@@ -625,14 +625,14 @@ signed_integer CloseLinks()
     return CloseStorageFile();
 }
 
-link_index AllocateFromUnusedLinks()
+link_index AllocateFromUnusedLinks(void)
 {
     link_index unusedLinkIndex = pointerToUnusedMarker->ByLinkerRootIndex;
     DetachLinkFromUnusedMarker(unusedLinkIndex);
     return unusedLinkIndex;
 }
 
-link_index AllocateFromFreeLinks()
+link_index AllocateFromFreeLinks(void)
 {
     if (*pointerToLinksMaxSize == *pointerToLinksSize)
         EnlargeStorageFile();
@@ -640,7 +640,7 @@ link_index AllocateFromFreeLinks()
     return (*pointerToLinksSize)++;
 }
 
-link_index AllocateLink()
+link_index AllocateLink(void)
 {
     if (pointerToUnusedMarker->ByLinkerRootIndex != null)
         return AllocateFromUnusedLinks();

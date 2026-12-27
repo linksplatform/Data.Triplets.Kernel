@@ -1,0 +1,2 @@
+/bin/bash: line 1:  3524 Segmentation fault      LD_LIBRARY_PATH=. ./test
+status=139
