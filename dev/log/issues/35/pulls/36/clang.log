@@ -1,0 +1,6 @@
+clang -O3 --std=c99 -fPIC -W -Wall -Wextra -pedantic -DLINKS_DLL_EXPORT -D_XOPEN_SOURCE=700 -c -o Timestamp.o Timestamp.c
+clang -O3 --std=c99 -fPIC -W -Wall -Wextra -pedantic -DLINKS_DLL_EXPORT -D_XOPEN_SOURCE=700 -c -o Link.o Link.c
+clang -O3 --std=c99 -fPIC -W -Wall -Wextra -pedantic -DLINKS_DLL_EXPORT -D_XOPEN_SOURCE=700 -c -o PersistentMemoryManager.o PersistentMemoryManager.c
+clang -shared -o Platform.Data.Triplets.Kernel Link.o PersistentMemoryManager.o  Timestamp.o
+clang -O3 --std=c99 -fPIC -W -Wall -Wextra -pedantic -o test test.c Platform.Data.Triplets.Kernel
+Test ok.

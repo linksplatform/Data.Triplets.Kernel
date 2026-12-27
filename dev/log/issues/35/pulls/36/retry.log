@@ -1,0 +1,7 @@
++ /tmp/usr/bin/qemu-x86_64-static -cpu max /tmp/ftlc -j1 --version
+ftlc 0.4.28 (x64-linux)
++ /tmp/usr/bin/qemu-x86_64-static -cpu max /tmp/ftlc -j1 -shared Timestamp.c
+ftlc: error: '-shared': FTLC does not support shared libraries (it writes static executables)
++ /tmp/usr/bin/qemu-x86_64-static -cpu max /tmp/ftlc -O3 -j 1 -march=x86-64 -std=c99 -D_XOPEN_SOURCE=700 -DLINKS_DLL_EXPORT Link.c PersistentMemoryManager.c Timestamp.c test.c -o /tmp/test35
++ bash ../experiments/check.sh /tmp/test35
+Test ok.

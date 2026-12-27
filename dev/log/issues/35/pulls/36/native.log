@@ -1,0 +1,20 @@
++ for source in "${sources[@]}"
++ /tmp/ftlc35/ftlc-a64-linux -j 1 -std=c99 -DLINKS_DLL_EXPORT -D_XOPEN_SOURCE=700 -O3 -c Timestamp.c -o /tmp/tmp.P61juUqc4U/Timestamp.o
++ for source in "${sources[@]}"
++ /tmp/ftlc35/ftlc-a64-linux -j 1 -std=c99 -DLINKS_DLL_EXPORT -D_XOPEN_SOURCE=700 -O3 -c Link.c -o /tmp/tmp.P61juUqc4U/Link.o
++ for source in "${sources[@]}"
++ /tmp/ftlc35/ftlc-a64-linux -j 1 -std=c99 -DLINKS_DLL_EXPORT -D_XOPEN_SOURCE=700 -O3 -c PersistentMemoryManager.c -o /tmp/tmp.P61juUqc4U/PersistentMemoryManager.o
++ for source in "${sources[@]}"
++ /tmp/ftlc35/ftlc-a64-linux -j 1 -std=c99 -DLINKS_DLL_EXPORT -D_XOPEN_SOURCE=700 -O3 -c test.c -o /tmp/tmp.P61juUqc4U/test.o
++ /tmp/ftlc35/ftlc-a64-linux -j 1 -std=c99 -DLINKS_DLL_EXPORT -D_XOPEN_SOURCE=700 -O3 /tmp/tmp.P61juUqc4U/Link.o /tmp/tmp.P61juUqc4U/PersistentMemoryManager.o /tmp/tmp.P61juUqc4U/Timestamp.o /tmp/tmp.P61juUqc4U/test.o -o /tmp/tmp.P61juUqc4U/test
++ bash ../experiments/check.sh /tmp/tmp.P61juUqc4U/test
+Test ok.
++ for opt in -O0 -O3
++ /tmp/ftlc35/ftlc-a64-linux -j 1 -std=c99 -DLINKS_DLL_EXPORT -D_XOPEN_SOURCE=700 -O0 Timestamp.c Link.c PersistentMemoryManager.c test.c -o /tmp/tmp.P61juUqc4U/test
++ bash ../experiments/check.sh /tmp/tmp.P61juUqc4U/test
+Test ok.
++ for opt in -O0 -O3
++ /tmp/ftlc35/ftlc-a64-linux -j 1 -std=c99 -DLINKS_DLL_EXPORT -D_XOPEN_SOURCE=700 -O3 Timestamp.c Link.c PersistentMemoryManager.c test.c -o /tmp/tmp.P61juUqc4U/test
++ bash ../experiments/check.sh /tmp/tmp.P61juUqc4U/test
+Test ok.
++ rm -r /tmp/tmp.P61juUqc4U

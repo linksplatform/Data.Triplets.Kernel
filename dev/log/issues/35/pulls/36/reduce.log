@@ -1,0 +1,16 @@
++ /tmp/usr/bin/qemu-x86_64-static -cpu max /tmp/ftlc -c Timestamp.c -o /tmp/a.o
+ftlc: error: no definition of 'main'
+
+1 error
++ /tmp/usr/bin/qemu-x86_64-static -cpu max /tmp/ftlc -j 1 -c Timestamp.c -o /tmp/a.o
+ftlc: error: cannot specify '-o' with '-c' and several files
++ /tmp/usr/bin/qemu-x86_64-static -cpu max /tmp/ftlc -j1 -c Timestamp.c -o /tmp/a.o
++ /tmp/usr/bin/qemu-x86_64-static -cpu max /tmp/ftlc -march=x86-64 -c Timestamp.c -o /tmp/a.o
++ /tmp/usr/bin/qemu-x86_64-static -cpu max /tmp/ftlc -shared Timestamp.c
+ftlc: error: no definition of 'main'
+
+1 error
++ /tmp/usr/bin/qemu-x86_64-static -cpu max /tmp/ftlc -j 1 -march=x86-64 -std=c99 -D_XOPEN_SOURCE=700 -DLINKS_DLL_EXPORT Link.c PersistentMemoryManager.c Timestamp.c test.c -o /tmp/test35
+ftlc: error: cannot open '1': No such file or directory
+
+1 error
