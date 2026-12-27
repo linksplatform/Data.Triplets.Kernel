@@ -1,5 +1,9 @@
 # Can FTLC build the triplets kernel?
 
+<!-- Codacy requires a title (MD041) but supplies an empty heading list
+     for MD043. Keep the title and section headings for navigation. -->
+<!-- markdownlint-disable-file MD043 -->
+
 **Yes for a static test program. The shipped shared library still needs GCC or Clang.**
 FTLC 0.4.28 compiled all four C translation units and ran the same checks on native
 AArch64 Linux and emulated x86-64 Linux. The shared link failed by design. This
@@ -29,7 +33,7 @@ expected four-link behavior in DeepCreateUpdateDeleteLinkTest.
 4. **Report reproducible upstream gaps.** The failure reduces to one function
    without headers or kernel dependencies. [FTLC issue 669](https://github.com/rysana-os/ftlc/issues/669)
    includes workarounds and a code and interoperability test plan. The
-   [submitted text](upstream.md) is archived here.
+   [submitted text](upstream.txt) is archived here.
 5. **Preserve evidence and diagnostic paths in one PR.** This directory holds
    the input snapshots, build and run logs, reductions, research links and
    analysis. The experimental runner prints its commands. The kernel's existing
@@ -69,7 +73,9 @@ and put it on PATH as ftlc.
 cd Platform.Data.Triplets.Kernel
 make -B check CC=gcc
 make -B check CC=clang
-make -B check CC=clang OPTS='-O1 -std=c99 -fPIC -Wall -Wextra -Werror -DDEBUG -fsanitize=undefined -fno-sanitize-recover=all'
+flags="-O1 -std=c99 -fPIC -Wall -Wextra -Werror -DDEBUG"
+make -B check CC=clang \
+  OPTS="$flags -fsanitize=undefined -fno-sanitize-recover=all"
 cd ..
 bash experiments/ftlc.sh
 # Expected failure at the shared link

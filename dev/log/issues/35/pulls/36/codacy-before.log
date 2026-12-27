@@ -1,0 +1,48 @@
+{
+  "filePath": "dev/log/issues/35/pulls/36/upstream.md",
+  "lineNumber": 1,
+  "message": "First line in a file should be a top-level heading",
+  "pattern": "markdownlint_MD041"
+}
+{
+  "filePath": "dev/log/issues/35/pulls/36/README.md",
+  "lineNumber": 1,
+  "message": "Expected: [None]; Actual: # Can FTLC build the triplets kernel?",
+  "pattern": "markdownlint_MD043"
+}
+{
+  "filePath": "dev/log/issues/35/pulls/36/upstream.md",
+  "lineNumber": 11,
+  "message": "Expected: 80; Actual: 207",
+  "pattern": "markdownlint_MD013"
+}
+{
+  "filePath": "dev/log/issues/35/pulls/36/upstream.md",
+  "lineNumber": 19,
+  "message": "Expected: 80; Actual: 403",
+  "pattern": "markdownlint_MD013"
+}
+{
+  "filePath": "dev/log/issues/35/pulls/36/upstream.md",
+  "lineNumber": 15,
+  "message": "Expected: 80; Actual: 170",
+  "pattern": "markdownlint_MD013"
+}
+{
+  "filePath": "dev/log/issues/35/pulls/36/upstream.md",
+  "lineNumber": 3,
+  "message": "Expected: [None]; Actual: ### Minimal reproduction on a64-linux",
+  "pattern": "markdownlint_MD043"
+}
+{
+  "filePath": "dev/log/issues/35/pulls/36/upstream.md",
+  "lineNumber": 1,
+  "message": "Expected: 80; Actual: 415",
+  "pattern": "markdownlint_MD013"
+}
+{
+  "filePath": "dev/log/issues/35/pulls/36/README.md",
+  "lineNumber": 72,
+  "message": "Expected: 80; Actual: 125",
+  "pattern": "markdownlint_MD013"
+}
